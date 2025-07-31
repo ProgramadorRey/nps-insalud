@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="index.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    rel="stylesheet" />
+  <title>NPS</title>
+</head>
+
+<body>
+  <div class="mt-2">
+    <img src="http://sistema.insalud.pe/img/insalud-logo.png" alt="" height="40px" />
+  </div>
+  <div class="main">
+
+  </div>
+  <div class="flex">
+    <h1 class="roboto-black poppins-medium">Encuesta de Satisfacción:</h1>
+  </div>
+  <main>
+    <div>
+      <div class="flex">
+        <label class="poppins-regular" for="">N° de Documento</label>
+        <input style="margin-left: 1rem; font-size: 18px;" type="text" class="poppins-regular" id="numeroDocumento"
+          autocomplete="off" maxlength="25" />
+      </div>
+      <p class="poppins-medium mt-3">
+        1) En una escala del 1 al 10 ¿qué tanto recomendaría INSALUD a un familiar o amigo? <span
+          class="poppins-regular"> (Siendo 1 “Nada
+          recomendable” y 10 “Definitivamente lo recomendaría”)</span>
+      </p>
+      <!-- <p class="poppins-regular mt-0 pt-0">
+      </p> -->
+      <div class="button-div">
+        <button id="boton-0" class="boton-rojo">0</button>
+        <button id="boton-1" class="boton-rojo">1</button>
+        <button id="boton-2" class="boton-rojo">2</button>
+        <button id="boton-3" class="boton-rojo">3</button>
+        <button id="boton-4" class="boton-rojo">4</button>
+        <button id="boton-5" class="boton-rojo">5</button>
+        <button id="boton-6" class="boton-rojo">6</button>
+        <button id="boton-7" class="boton-amarillo">7</button>
+        <button id="boton-8" class="boton-amarillo">8</button>
+        <button id="boton-9" class="boton-verde">9</button>
+        <button id="boton-10" class="boton-verde">10</button>
+      </div>
+    </div>
+    <div class="mt-5">
+      <p class="poppins-medium">2) ¿Por qué medio nos conoció?</p>
+      <div class="divNosConocio">
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Facebook" value="Facebook" />
+          <label class="poppins-regular" for="Facebook">Facebook</label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Instagram" value="Instagram" />
+          <label class="poppins-regular" for="Instagram">Instagram</label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Recomendación Familiar/Amigo" value="Recomendación Familiar/Amigo" />
+          <label class="poppins-regular" for="Recomendación Familiar/Amigo">Recomendación Familiar/Amigo</label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="TikTok" value="TikTok" />
+          <label class="poppins-regular" for="TikTok">TikTok</label>
+        </div>
+
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Google" value="Google" />
+          <label class="poppins-regular" for="Google">Google</label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Youtube" value="Youtube" />
+          <label class="poppins-regular" for="Youtube">Youtube</label>
+        </div>
+        <div class="flex mt-1">
+          <input type="checkbox" name="medio" id="otroMedio" value="otroMedio" />
+          <label class="poppins-regular" for="otroMedio">Otra</label>
+          <input style="margin-left: 1rem; font-size: 18px" type="text" class="poppins-regular" id="otro-medio-texto"
+            autocomplete="off" />
+        </div>
+      </div>
+    </div>
+    <div class="mt-5">
+      <p class="poppins-medium">3) ¿Qué aspectos de nuestro servicio cree que podrían mejorar?</p>
+      <div class="divMejorarServicio">
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Mayor Precisión en el diagnóstico"
+            value="Mayor Precisión en el diagnóstico" />
+          <label class="poppins-regular" for="Mayor Precisión en el diagnóstico">Mayor Precisión en el diagnóstico.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Explicaciones más claras sobre el tratamiento y los exámenes"
+            value="Explicaciones más claras sobre el tratamiento y los exámenes" />
+          <label class="poppins-regular"
+            for="Explicaciones más claras sobre el tratamiento y los exámenes">Explicaciones más claras sobre el
+            tratamiento y los exámenes.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Atención más amable y personalizada por parte del personal"
+            value="Atención más amable y personalizada por parte del personal" />
+          <label class="poppins-regular" for="Atención más amable y personalizada por parte del personal">Atención más
+            amable y personalizada por parte del personal.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Reducción del tiempo de espera"
+            value="Reducción del tiempo de espera" />
+          <label class="poppins-regular" for="Reducción del tiempo de espera">Reducción del tiempo de espera.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Ampliación del horario de atención"
+            value="Ampliación del horario de atención" />
+          <label class="poppins-regular" for="Ampliación del horario de atención">Ampliación del horario de atención.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Mejor accesibilidad al establecimiento"
+            value="Mejor accesibilidad al establecimiento" />
+          <label class="poppins-regular" for="Mejor accesibilidad al establecimiento">Mejor accesibilidad al
+            establecimiento. </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Instalaciones más cómodas y limpias"
+            value="Instalaciones más cómodas y limpias" />
+          <label class="poppins-regular" for="Instalaciones más cómodas y limpias">Instalaciones más cómodas y limpias.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Mejora relación calidad-precio"
+            value="Mejora relación calidad-precio" />
+          <label class="poppins-regular" for="Mejora relación calidad-precio">Mejora relación calidad-precio.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Nada, estoy completamente satisfecho con la atención recibida"
+            value="Nada, estoy completamente satisfecho con la atención recibida" />
+          <label class="poppins-regular" for="Nada, estoy completamente satisfecho con la atención recibida">Nada, estoy
+            completamente satisfecho con la atención recibida.
+          </label>
+        </div>
+      </div>
+      <!-- <input type="text" name="mejorarServicio" id="mejorarServicio" /> -->
+    </div>
+    <div class="mt-5">
+      <p class="poppins-medium">
+        4) ¿Qué fue lo que más le gustó de nuestro servicio?
+      </p>
+      <div class="divMasGustoServicio">
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Precisión en el diagnóstico" value="Precisión en el diagnóstico" />
+          <label class="poppins-regular" for="Precisión en el diagnóstico">Precisión en el diagnóstico.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Claridad en la explicación del tratamiento y los exámenes"
+            value="Claridad en la explicación del tratamiento y los exámenes" />
+          <label class="poppins-regular" for="Claridad en la explicación del tratamiento y los exámenes">Claridad en la
+            explicación del tratamiento y los exámenes.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Amabilidad y profesionalismo del personal"
+            value="Amabilidad y profesionalismo del personal" />
+          <label class="poppins-regular" for="Amabilidad y profesionalismo del personal">Amabilidad y profesionalismo
+            del personal.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Tiempo de espera adecuado" value="Tiempo de espera adecuado" />
+          <label class="poppins-regular" for="Tiempo de espera adecuado">Tiempo de espera adecuado.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Horario de atención conveniente"
+            value="Horario de atención conveniente" />
+          <label class="poppins-regular" for="Horario de atención conveniente">Horario de atención conveniente.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Ubicación accesible" value="Ubicación accesible" />
+          <label class="poppins-regular" for="Ubicación accesible">Ubicación accesible.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Instalaciones limpias y cómodas"
+            value="Instalaciones limpias y cómodas" />
+          <label class="poppins-regular" for="Instalaciones limpias y cómodas">Instalaciones limpias y cómodas.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Buena relación calidad-precio"
+            value="Buena relación calidad-precio" />
+          <label class="poppins-regular" for="Buena relación calidad-precio">Buena relación calidad-precio.
+          </label>
+        </div>
+        <div class="mt-1">
+          <input type="checkbox" name="medio" id="Nada, mi experiencia no fue satisfactorio"
+            value="Nada, mi experiencia no fue satisfactorio" />
+          <label class="poppins-regular" for="Nada, mi experiencia no fue satisfactorio">Nada, mi experiencia no fue
+            satisfactorio.
+          </label>
+        </div>
+      </div>
+      <!-- <input type="text" name="mejorarServicio" id="mejorarServicio" /> -->
+    </div>
+
+    <div class="mt-5">
+      <p class="poppins-medium">
+        5) Gracias por su visita. ¿Qué opinión tiene sobre nuestros servicios? <span class="poppins-regular">(Comparta
+          sus comentarios, sugerencias o experiencias para ayudarnos a mejorar)</span>
+      </p>
+      <input style="font-size: 18px" maxlength="50" type="text" class="poppins-regular" id="recomendacion-texto"
+        autocomplete="off" />
+    </div>
+    <div class="mt-5">
+      <p class="poppins-medium">
+        6) ¿Volvería a atenderse con nosotros?
+      </p>
+      <button id="botonSi" class="boton-verde" style="padding: 1rem 3.5rem;font-weight: bold;">Si</button>
+      <button id="botonNo" class="boton-rojo"
+        style="padding: 1rem 3.5rem;font-weight: bold;margin-left: 2rem;">No</button>
+    </div>
+    <div class="flex mt-3" id="admicionista ">
+      <p class="text-center poppins-medium">Admisionista</p>
+      <select name="select" id="admisionistaSelectInput" class="poppins-medium"
+        style="margin-left: 2rem; padding: 0.5rem; font-size: 16px">
+        <option value="Melanny Torrico" selected>Melanny Torrico</option>
+        <option value="Geraldine Ortiz" selected>Geraldine Ortiz</option>
+        <option value="Thadeo Saldaña" selected>Thadeo Saldaña</option>
+        <option value="Allison Revolledo" selected>Allison Revolledo</option>
+        <option value="Madeleine Jaimes" selected>Madeleine Jaimes </option>
+        <option value="Amanda Evangelista" selected>Amanda Evangelista </option>
+        <option value="Merly Yalan" selected>Merly Yalan </option>
+      </select>
+    </div>
+    <div class="text-center mt-3">
+      <button type="button" class="btn-enviar roboto-bold" id="btn-enviar">
+        Enviar
+      </button>
+    </div>
+  </main>
+</body>
+<script>
+  document.querySelectorAll('input[type="text"], textarea, input[type="password"]').forEach(input => {
+    input.addEventListener("input", function () {
+      this.value = this.value.replace(/['"%;(){}]/g, ""); // Elimina caracteres peligrosos
+    });
+  });
+</script>
+<script src="app.js?v=2.5"></script>
+
+
+</html>
