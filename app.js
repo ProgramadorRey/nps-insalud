@@ -8,31 +8,32 @@ const botonNo = document.querySelector("#botonNo");
 const procedimientoDiv = document.querySelector("#procedimiento");
 const numeroDocumento = document.getElementById("numeroDocumento");
 const pregunta3A = document.getElementById("pregunta3A");
+const buscarBtn = document.getElementById("buscarBtn");
+const numeroDocumentoInput = document.getElementById("numeroDocumento");
+const resultadoDiv = document.getElementById("resultado");
+
 
 pregunta3A.style.display = "none";
+document.getElementById("calificacionMedico").style.display = "none";
+resetearPrimeraPregunta(); //limpia el color de las caritas
+resetearCalificacionMedico(); // limpia el color de las caritas del medico
 
 const ratingOptions = document.querySelectorAll('input[name="nps-rating"]');
 
 // En caso elija 3 o 5 aparece el formulario 3
 ratingOptions.forEach((radio) => {
     radio.addEventListener("change", () => {
-        // Verificamos el valor del radio button que se acaba de seleccionar
         const valorSeleccionado = radio.value;
 
-        // Si el valor es '4' (satisfied) o '5' (extremely happy), mostramos la pregunta 3A
-        if (valorSeleccionado === "4" || valorSeleccionado === "5") {
-            pregunta3A.style.display = "block"; // O 'grid', 'flex', dependiendo de tu diseño
-        } else {
-            // Si es cualquier otro valor, la ocultamos
-            pregunta3A.style.display = "none";
-        }
+        const seDebeMostrarPregunta3A = (valorSeleccionado === "4" || valorSeleccionado === "5");
+
+        pregunta3A.style.display = seDebeMostrarPregunta3A ? "block" : "none";
+
+        actualizarNumerosPreguntas(seDebeMostrarPregunta3A);
     });
 });
 
-const buscarBtn = document.getElementById("buscarBtn");
-const numeroDocumentoInput = document.getElementById("numeroDocumento");
-const resultadoDiv = document.getElementById("resultado");
-
+//funcion para buscar médico por dni
 buscarBtn.addEventListener("click", async () => {
     const dni = numeroDocumentoInput.value.trim();
     if (dni === "") {
@@ -59,8 +60,10 @@ buscarBtn.addEventListener("click", async () => {
         const data = await response.json();
 
         if (data.data.length > 0) {
+            document.getElementById("calificacionMedico").style.display = "block";
+
             resultadoDiv.innerHTML = data.data.map((item) => `
-           <style>img{width: 250px; height: 300px;}</style>
+           <style>img{width: 150px; height: 200px;}</style>
            <div class="flex flex-col md:flex-row items-center mb-4 bg-white gap-1">
              <div class="flex flex-col items-center bg-white">
                   <img src="img/placeholder-doctor.jpg" alt="Foto del Dr. ${item.trabajador}" class="mb-1 border-gray-200 rounded-lg"/>
@@ -78,7 +81,7 @@ buscarBtn.addEventListener("click", async () => {
                 .join("");
             // Generamos el HTML para los procedimientos y lo insertamos en 'procedimientoDiv'
             const procedimientosHTML = data.data.map((item) => `
-                <div class="procedimientos-realizados-container ml-5 pb-9 align-top">
+                <div class="procedimientos-realizados-container ml-5 align-top">
                     <legend class="font-bold text-xl">¿Qué te pareció mi atención?<span>*</span></legend>
                     <p class="font-semibold text-gray-700">Procedimiento realizado:</p>
                     <ul class="list-disc list-inside ">
@@ -88,16 +91,22 @@ buscarBtn.addEventListener("click", async () => {
             `).join("");
 
             procedimientoDiv.innerHTML = procedimientosHTML;
+            resetearCalificacionMedico();
+            actualizarNumerosPreguntas();
         } else {
-            resultadoDiv.innerHTML = `
-        <p class="text-blue-600 italic mt-4">No se encontraron resultados para el DNI ingresado.</p>
-      `;
+            document.getElementById("calificacionMedico").style.display = "none";
+
+            resultadoDiv.innerHTML = ``;
             procedimientoDiv.innerHTML= "";
+            resetearCalificacionMedico();
+            actualizarNumerosPreguntas();
         }
     } catch (error) {
+        document.getElementById("calificacionMedico").style.display = "none";
+
         console.error("Error al obtener los datos:", error);
         resultadoDiv.innerHTML = `
-        <p class="text-red-600 font-semibold mt-4">Ocurrió un error al buscar el DNI. Intente nuevamente.</p>
+       
       `;
         procedimientoDiv.innerHTML= "";
     }
@@ -116,6 +125,7 @@ botones.forEach((boton, index) => {
     });
 });
 
+//funcion para prevenir ingresar datos no váidos en el dni
 numeroDocumento.addEventListener("input", function (e) {
     //previene escribir letras
     let valor = e.target.value;
@@ -123,6 +133,7 @@ numeroDocumento.addEventListener("input", function (e) {
     e.target.value = newValue;
 });
 
+//funcion para enviar datos
 document
     .getElementById("btn-enviar")
     .addEventListener("click", async function () {
@@ -206,6 +217,8 @@ document
             numeroDocumento: numeroDocumentoValue,
         };
 
+        console.log(dataSend)
+
         try {
             btnEnviar.setAttribute("disabled", "true");
             btnEnviar.style.opacity = "0.4";
@@ -242,3 +255,50 @@ document
             btnEnviar.style.cursor = "pointer";
         }
     });
+
+// En caso elija 4 o 5 aparece la pregunta 3A
+function actualizarNumerosPreguntas() {
+    const preguntasVisibles = document.querySelectorAll(".pregunta:not([style*='display: none'])");
+    // Selecciona todos los fieldsets visibles que tengan un legend con clase 'section-title'
+    const fieldsets = Array.from(document.querySelectorAll("fieldset"))
+        .filter(fs => fs.style.display !== "none");
+
+    let contador = 1;
+
+    fieldsets.forEach((fieldset) => {
+        const legend = fieldset.querySelector("legend.section-title");
+        if (!legend) return;
+
+        let texto = legend.textContent.trim();
+        const esUltima = texto.includes("Gracias por su visita");
+
+        if (!esUltima) {
+            // Remueve la numeración anterior si la hubiera
+            const textoSinNumero = texto.replace(/^\d+\.\s*/, "");
+            legend.innerHTML = `${contador}. ${textoSinNumero}`;
+            contador++;
+        } else {
+            legend.innerHTML = `${contador}. <strong>Gracias por su visita👋</strong> ¿Tienes alguna recomendación o comentario adicional?`;
+        }
+    });
+
+    preguntasVisibles.forEach((pregunta, index) => {
+        const numeroPregunta = pregunta.querySelector("h3 span");
+        if (numeroPregunta) {
+            numeroPregunta.textContent = `${index + 1}.`;
+        }
+    });
+}
+//reset
+function resetearPrimeraPregunta() {
+    const radiosPrimeraPregunta = document.querySelectorAll('input[name="nps-rating"]');
+    radiosPrimeraPregunta.forEach((radio) => {
+        radio.checked = false;
+    });
+}
+function resetearCalificacionMedico() {
+    const radiosMedico = document.querySelectorAll('input[name="nps-rating-medico"]');
+    radiosMedico.forEach((radio) => {
+        radio.checked = false;
+    });
+}

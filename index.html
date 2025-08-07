@@ -1,273 +1,232 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="stylesheet" href="index.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-  <link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-  <title>Encuesta de Satisfacción - InSalud</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <link rel="stylesheet" href="index.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <title>Encuesta de Satisfacción - InSalud</title>
 </head>
-
 <body>
+<div class="imagenModalInsalud hidden" id="imagenModalInsalud">
+    <img src="./img/insalud_image.png" alt="insalud_imagem" class="imagenModalInsalud_img animate__animated"/>
+</div>
+
 <header class="header">
-  <img src="http://sistema.insalud.pe/img/insalud-logo.png" alt="Logo de InSalud" class="logo animate__fadeIn" />
+    <img src="http://sistema.insalud.pe/img/insalud-logo.png" alt="Logo de InSalud" class="animate__fadeIn"/>
 </header>
-
 <main class="main-content">
-  <h1 class="title poppins-medium animate__fadeIn">Encuesta de Satisfacción</h1>
-  <p class="subtitle poppins-regular animate__fadeIn">¡Ayúdanos a mejorar nuestros servicios!</p>
-
-  <form id="satisfaction-survey-form">
-
-    <fieldset class="form-section animate__fadeInUp">
-      <legend class="section-title poppins-medium">Información del Paciente <span>*</span></legend>
-      <label for="numeroDocumento" class="poppins-regular">N° de Documento</label>
-      <div class="form-group document-search">
-        <div class="document-search-container">
-          <input type="text" class="poppins-regular form-input" id="numeroDocumento" autocomplete="off" maxlength="25" required />
-          <button type="button" id="buscarBtn" class="search-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-icon lucide-search"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
-          </button>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section animate__fadeInUp">
-      <legend class="section-title poppins-medium">1. ¿Qué tanto recomendaría InSalud a un familiar o amigo?<span>*</span></legend>
-      <div class="rating-group">
-        <div class="rating-option">
-          <input type="radio" id="rating-1" name="nps-rating" value="1" required />
-          <label for="rating-1" class="rating-label">
-            <img src="img/extremely_unsatisfied.png" alt="Muy insatisfecho"/>
-          </label>
-        </div>
-        <div class="rating-option">
-          <input type="radio" id="rating-2" name="nps-rating" value="2" />
-          <label for="rating-2" class="rating-label">
-            <img src="img/unsatisfied.png" alt="Insatisfecho"/>
-          </label>
-        </div>
-        <div class="rating-option">
-          <input type="radio" id="rating-3" name="nps-rating" value="3" />
-          <label for="rating-3" class="rating-label">
-            <img src="img/neutral.png" alt="Neutral"/>
-          </label>
-        </div>
-        <div class="rating-option">
-          <input type="radio" id="rating-4" name="nps-rating" value="4" />
-          <label for="rating-4" class="rating-label">
-            <img src="img/satisfied.png" alt="Satisfecho"/>
-          </label>
-        </div>
-        <div class="rating-option">
-          <input type="radio" id="rating-5" name="nps-rating" value="5" />
-          <label for="rating-5" class="rating-label">
-            <img src="img/extremely happy.png" alt="Extremadamente feliz"/>
-          </label>
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section animate__fadeInUp">
-      <legend class="section-title poppins-medium">2. ¿Cómo nos conociste? <span>*</span></legend>
-      <div class="checkbox-group">
-        <div class="form-check">
-          <input type="checkbox" name="medio" id="facebook-medio" value="Facebook" />
-          <label class="poppins-regular" for="facebook-medio">Facebook</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="medio" id="instagram-medio" value="Instagram" />
-          <label class="poppins-regular" for="instagram-medio">Instagram</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="medio" id="recomendacion-medio" value="Recomendación Familiar/Amigo" />
-          <label class="poppins-regular" for="recomendacion-medio">Recomendación Familiar/Amigo</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="medio" id="tiktok-medio" value="TikTok" />
-          <label class="poppins-regular" for="tiktok-medio">TikTok</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="medio" id="google-medio" value="Google" />
-          <label class="poppins-regular" for="google-medio">Google</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="medio" id="youtube-medio" value="Youtube" />
-          <label class="poppins-regular" for="youtube-medio">Youtube</label>
-        </div>
-        <div class="form-check other-option">
-          <input type="checkbox" name="medio" id="otroMedio" value="otroMedio" />
-          <label class="poppins-regular" for="otroMedio">Otra</label>
-          <input type="text" class="poppins-regular form-input" id="otro-medio-texto" autocomplete="off" />
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section animate__fadeInUp" id="pregunta3A" style="display: none;">
-      <legend class="section-title poppins-medium">3. ¿Qué fue lo que más le gustó?</legend>
-      <div class="checkbox-group">
-        <div class="form-check">
-          <input type="checkbox" name="gustos" id="precision-diagnostico" value="Precisión en el diagnóstico" />
-          <label class="poppins-regular" for="precision-diagnostico">Precisión en el diagnóstico.</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="gustos" id="amabilidad-profesionalismo"
-                 value="Amabilidad y profesionalismo del personal" />
-          <label class="poppins-regular" for="amabilidad-profesionalismo">Amabilidad y profesionalismo del
-            personal.</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="gustos" id="tiempo-adecuado" value="Tiempo de espera adecuado" />
-          <label class="poppins-regular" for="tiempo-adecuado">Tiempo de espera adecuado.</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="gustos" id="instalaciones-limpias"
-                 value="Instalaciones limpias y cómodas" />
-          <label class="poppins-regular" for="instalaciones-limpias">Instalaciones limpias y cómodas.</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="gustos" id="buena-relacion" value="Buena relación calidad-precio" />
-          <label class="poppins-regular" for="buena-relacion">Buena relación calidad-precio.</label>
-        </div>
-        <div class="form-check other-option">
-          <input type="checkbox" name="medio" id="otroServicio" value="otroServicio" />
-          <label class="poppins-regular" for="otroServicio">Otra</label>
-          <input type="text" class="poppins-regular form-input" id="otro-servicio-texto" autocomplete="off" />
-        </div>
-      </div>
-    </fieldset>
-
-    <fieldset class="form-section animate__fadeInUp" id="pregunta4">
-      <legend class="section-title poppins-medium">4.
-        ¿Qué aspectos deberíamos mejorar?</legend>
-      <div class="checkbox-group">
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="reducir-espera" value="Reducción del tiempo de espera" />
-          <label class="poppins-regular" for="reducir-espera">Tiempo de espera</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="explicaciones-claras"
-                 value="Explicaciones más claras sobre el tratamiento y los exámenes" />
-          <label class="poppins-regular" for="explicaciones-claras">Claridad al explicar tratamientos</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="amabilidad-personal"
-                 value="Atención más amable y personalizada por parte del personal" />
-          <label class="poppins-regular" for="amabilidad-personal">Atención personalizada</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="mejorar-diagnostico" value="Mayor Precisión en el diagnóstico" />
-          <label class="poppins-regular" for="mejorar-diagnostico">Mayor Precisión en el diagnóstico.</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="comodas-limpias"
-                 value="Instalaciones más cómodas y limpias" />
-          <label class="poppins-regular" for="comodas-limpias">Comodidad del local</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="accesibilidad" value="Mejor accesibilidad al establecimiento" />
-          <label class="poppins-regular" for="accesibilidad">Acceso al local</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="ampliar-horario" value="Ampliación del horario de atención" />
-          <label class="poppins-regular" for="ampliar-horario">Ampliación del horario de atención.</label>
-        </div>
-        <div class="form-check">
-          <input type="checkbox" name="mejoras" id="mejorar-calidad-precio"
-                 value="Mejora relación calidad-precio" />
-          <label class="poppins-regular" for="mejorar-calidad-precio">Relación calidad precio</label>
-        </div>
-      </div>
-    </fieldset>
-
-    <!-- Calificación al médico   -->
-
-    <fieldset class="form-section animate__fadeInUp">
-<!--      <legend class="section-title poppins-medium">¿Qué te pareció mi atención?<span>*</span></legend>-->
-      <div class="flex flex-col md:flex-row items-center p-4 mb-4 bg-white gap-1">
-        <!-- Imagen + Info -->
-        <!--  Muestra los datos de los médicos    -->
-        <div id="resultado" class="search-result"></div>
-
-        <div>
-
-          <div id="procedimiento"></div>
-
-          <!-- Caritas -->
-          <div class="rating-group">
-            <div class="rating-option">
-              <input type="radio" id="rating-medico-1" name="nps-rating-medico" value="m_1" />
-              <label for="rating-medico-1" class="rating-label">
-                <img src="img/extremely_unsatisfied.png" alt="Muy insatisfecho" class="face_medico"/>
-              </label>
+    <h1 class="title poppins-medium animate__fadeIn">Encuesta de Satisfacción</h1>
+    <p class="subtitle poppins-regular animate__fadeIn">¡Ayúdanos a mejorar nuestros servicios!</p>
+    <form id="satisfaction-survey-form">
+        <fieldset class="form-section animate__fadeInUp">
+            <legend class="section-title poppins-medium">Información del Paciente <span
+                    class="text-red-600 font-bold">*</span></legend>
+            <label for="numeroDocumento" class="poppins-regular">N° de Documento</label>
+            <div class="form-group document-search">
+                <div class="document-search-container">
+                    <input type="text" class="poppins-regular form-input" id="numeroDocumento" name="numeroDocumento"
+                           autocomplete="off" maxlength="25"/>
+                    <button type="button" id="buscarBtn" class="search-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                             class="lucide lucide-search-icon lucide-search">
+                            <path d="m21 21-4.34-4.34"/>
+                            <circle cx="11" cy="11" r="8"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            <div class="rating-option">
-              <input type="radio" id="rating-medico-2" name="nps-rating-medico" value="m_2" />
-              <label for="rating-medico-2" class="rating-label">
-                <img src="img/unsatisfied.png" alt="Insatisfecho" class="face_medico"/>
-              </label>
+        </fieldset>
+
+        <fieldset class="form-section animate__fadeInUp">
+            <legend class="section-title poppins-medium">1. ¿Qué tanto recomendaría InSalud a un familiar o amigo? <span
+                    class="text-red-600">*</span></legend>
+            <div class="rating-group">
+                <div class="rating-option">
+                    <input type="radio" id="rating-1" name="nps-rating" value="1"/>
+                    <label for="rating-1" class="rating-label"><img src="img/1.png" alt="Muy insatisfecho"/></label>
+                </div>
+                <div class="rating-option">
+                    <input type="radio" id="rating-2" name="nps-rating" value="2"/>
+                    <label for="rating-2" class="rating-label"><img src="img/2.png" alt="Insatisfecho"/></label>
+                </div>
+                <div class="rating-option">
+                    <input type="radio" id="rating-3" name="nps-rating" value="3"/>
+                    <label for="rating-3" class="rating-label"><img src="img/3.png" alt="Neutral"/></label>
+                </div>
+                <div class="rating-option">
+                    <input type="radio" id="rating-4" name="nps-rating" value="4"/>
+                    <label for="rating-4" class="rating-label"><img src="img/4.png" alt="Satisfecho"/></label>
+                </div>
+                <div class="rating-option">
+                    <input type="radio" id="rating-5" name="nps-rating" value="5"/>
+                    <label for="rating-5" class="rating-label"><img src="img/5.png" alt="Extremadamente feliz"/></label>
+                </div>
             </div>
-            <div class="rating-option">
-              <input type="radio" id="rating-medico-3" name="nps-rating-medico" value="m_3" />
-              <label for="rating-medico-3" class="rating-label">
-                <img src="img/neutral.png" alt="Neutral" class="face_medico"/>
-              </label>
+        </fieldset>
+        <fieldset class="form-section animate__fadeInUp">
+            <legend class="section-title poppins-medium">2. ¿Cómo nos conociste? <span class="text-red-600">*</span>
+            </legend>
+            <div class="checkbox-group">
+                <div class="form-check">
+                    <input type="checkbox" name="medio" id="facebook-medio" value="Facebook"/>
+                    <label class="poppins-regular" for="facebook-medio">Facebook</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="medio" id="instagram-medio" value="Instagram"/>
+                    <label class="poppins-regular" for="instagram-medio">Instagram</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="medio" id="recomendacion-medio" value="Recomendación Familiar/Amigo"/>
+                    <label class="poppins-regular" for="recomendacion-medio">Recomendación Familiar/Amigo</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="medio" id="tiktok-medio" value="TikTok"/>
+                    <label class="poppins-regular" for="tiktok-medio">TikTok</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="medio" id="google-medio" value="Google"/>
+                    <label class="poppins-regular" for="google-medio">Google</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="medio" id="youtube-medio" value="Youtube"/>
+                    <label class="poppins-regular" for="youtube-medio">Youtube</label>
+                </div>
+                <div class="form-check other-option">
+                    <input type="checkbox" name="medio" id="otroMedio"/>
+                    <label class="poppins-regular" for="otroMedio">Otra</label>
+                    <input type="text" class="poppins-regular form-input" id="otro-medio-texto" autocomplete="off"/>
+                </div>
             </div>
-            <div class="rating-option">
-              <input type="radio" id="rating-medico-4" name="nps-rating-medico" value="m_4" />
-              <label for="rating-medico-4" class="rating-label">
-                <img src="img/satisfied.png" alt="Satisfecho" class="face_medico"/>
-              </label>
+        </fieldset>
+        <fieldset class="form-section animate__fadeInUp" id="pregunta3A" style="display: none;">
+            <legend class="section-title poppins-medium">3. ¿Qué fue lo que más le gustó? <span
+                    class="text-red-600">*</span></legend>
+            <div class="checkbox-group">
+                <div class="form-check">
+                    <input type="checkbox" name="gustos" id="precision-diagnostico"
+                           value="Precisión en el diagnóstico"/>
+                    <label class="poppins-regular" for="precision-diagnostico">Precisión en el diagnóstico.</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="gustos" id="amabilidad-profesionalismo"
+                           value="Amabilidad y profesionalismo del personal"/>
+                    <label class="poppins-regular" for="amabilidad-profesionalismo">Amabilidad y profesionalismo del
+                        personal.</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="gustos" id="tiempo-adecuado" value="Tiempo de espera adecuado"/>
+                    <label class="poppins-regular" for="tiempo-adecuado">Tiempo de espera adecuado.</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="gustos" id="instalaciones-limpias"
+                           value="Instalaciones limpias y cómodas"/>
+                    <label class="poppins-regular" for="instalaciones-limpias">Instalaciones limpias y cómodas.</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="gustos" id="buena-relacion" value="Buena relación calidad-precio"/>
+                    <label class="poppins-regular" for="buena-relacion">Buena relación calidad-precio.</label>
+                </div>
+                <div class="form-check other-option">
+                    <input type="checkbox" name="gustos" id="otroGustosCheckbox"/>
+                    <label class="poppins-regular" for="otroGustosCheckbox">Otra</label>
+                    <input type="text" class="poppins-regular form-input" id="otro-servicio-texto" autocomplete="off"/>
+                </div>
             </div>
-            <div class="rating-option">
-              <input type="radio" id="rating-medico-5" name="nps-rating-medico" value="m_5" />
-              <label for="rating-medico-5" class="rating-label">
-                <img src="img/extremely happy.png" alt="Muy feliz" class="face_medico"/>
-              </label>
+        </fieldset>
+        <fieldset class="form-section animate__fadeInUp" id="pregunta4">
+            <legend class="section-title poppins-medium">3. ¿Qué aspectos deberíamos mejorar? <span
+                    class="text-red-600">*</span></legend>
+            <div class="checkbox-group">
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="reducir-espera" value="Reducción del tiempo de espera"/>
+                    <label class="poppins-regular" for="reducir-espera">Reducción del tiempo de espera</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="explicaciones-claras"
+                           value="Explicaciones más claras sobre el tratamiento y los exámenes"/>
+                    <label class="poppins-regular" for="explicaciones-claras">Explicaciones más claras sobre el
+                        tratamiento y los exámenes</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="amabilidad-personal"
+                           value="Atención más amable y personalizada por parte del personal"/>
+                    <label class="poppins-regular" for="amabilidad-personal">Atención más amable y personalizada por
+                        parte del personal</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="mejorar-diagnostico"
+                           value="Mayor Precisión en el diagnóstico"/>
+                    <label class="poppins-regular" for="mejorar-diagnostico">Mayor Precisión en el diagnóstico</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="comodas-limpias"
+                           value="Instalaciones más cómodas y limpias"/>
+                    <label class="poppins-regular" for="comodas-limpias">Instalaciones más cómodas y limpias</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="accesibilidad"
+                           value="Mejor accesibilidad al establecimiento"/>
+                    <label class="poppins-regular" for="accesibilidad">Mejor accesibilidad al establecimiento</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="ampliar-horario"
+                           value="Ampliación del horario de atención"/>
+                    <label class="poppins-regular" for="ampliar-horario">Ampliación del horario de atención.</label>
+                </div>
+                <div class="form-check">
+                    <input type="checkbox" name="mejoras" id="mejorar-calidad-precio"
+                           value="Mejora relación calidad-precio"/>
+                    <label class="poppins-regular" for="mejorar-calidad-precio">Mejora relación calidad-precio</label>
+                </div>
+                <div class="form-check other-option">
+                    <input type="checkbox" name="mejoras" id="otroMejoraCheckbox"/>
+                    <label class="poppins-regular" for="otroMejoraCheckbox">Otra</label>
+                    <input type="text" class="poppins-regular form-input" id="otro-mejora-texto" autocomplete="off"/>
+                </div>
             </div>
-          </div>
+        </fieldset>
+        <fieldset id="calificacionMedico" class="form-section animate__fadeInUp">
+            <legend class="section-title poppins-medium">4. ¿Cómo fue tu experiencia en las atención(es)? <span
+                    class="text-red-600">*</span></legend>
+            <div id="resultado" class="search-result"></div>
+        </fieldset>
+        <fieldset class="form-section animate__fadeInUp" id="comentarios-adicionales">
+            <legend class="section-title poppins-medium">4. <strong>Gracias por su visita👋</strong>¿Tienes alguna
+                recomendación o comentario adicional?
+            </legend>
+            <p class="poppins-regular instructions">(Comparta sus comentarios, sugerencias o experiencias para ayudarnos
+                a mejorar)</p>
+            <input type="text" class="poppins-regular form-input" name="recomendacion-texto" id="recomendacion-texto"
+                   autocomplete="off"/>
+        </fieldset>
+        <div class="form-group admission-staff">
+            <label for="admisionistaSelectInput" class="poppins-medium">Admisionista <span class="text-red-600">*</span></label>
+            <select name="admisionista" id="admisionistaSelectInput" class="poppins-medium form-select">
+                <option value="Melanny Torrico" selected>Melanny Torrico</option>
+                <option value="Geraldine Ortiz">Geraldine Ortiz</option>
+                <option value="Thadeo Saldaña">Thadeo Saldaña</option>
+                <option value="Allison Revolledo">Allison Revolledo</option>
+                <option value="Madeleine Jaimes">Madeleine Jaimes</option>
+                <option value="Amanda Evangelista">Amanda Evangelista</option>
+                <option value="Merly Yalan">Merly Yalan</option>
+            </select>
         </div>
-      </div>
-    </fieldset>
 
-    <fieldset class="form-section animate__fadeInUp">
-      <legend class="section-title poppins-medium">5. <strong>Gracias por su visita👋</strong>¿Tienes alguna sugerencia o comentario adicional?</legend>
+        <div class="submit-section">
+            <button type="submit" class="submit-btn roboto-bold" id="btn-enviar">Enviar
+            </button>
+        </div>
 
-      <p class="poppins-regular instructions">
-        (Comparta sus comentarios, sugerencias o experiencias para ayudarnos a mejorar)
-      </p>
-      <textarea id="recomendacion-texto" class="poppins-regular form-input" maxlength="250" rows="4" placeholder="Cuéntanos tus comentarios..."></textarea>
-    </fieldset>
-
-
-
-    <div class="form-group admission-staff">
-      <label for="admisionistaSelectInput" class="poppins-medium">Admisionista</label>
-      <select name="admisionista" id="admisionistaSelectInput" class="poppins-medium form-select">
-        <option value="Melanny Torrico">Melanny Torrico</option>
-        <option value="Geraldine Ortiz">Geraldine Ortiz</option>
-        <option value="Thadeo Saldaña">Thadeo Saldaña</option>
-        <option value="Allison Revolledo">Allison Revolledo</option>
-        <option value="Madeleine Jaimes">Madeleine Jaimes</option>
-        <option value="Amanda Evangelista">Amanda Evangelista</option>
-        <option value="Merly Yalan">Merly Yalan</option>
-      </select>
-    </div>
-
-    <div class="submit-section">
-      <button type="submit" class="submit-btn roboto-bold" id="btn-enviar">Enviar</button>
-    </div>
-
-  </form>
+    </form>
 </main>
-
-<script src="app.js?v=2.5"></script>
+<script src="data.js?v=2.5"></script>
 
 </body>
-
 </html>
