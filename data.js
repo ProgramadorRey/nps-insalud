@@ -23,9 +23,6 @@ const pregunta3A = document.getElementById("pregunta3A");
 const calificacionMedicoSection = document.getElementById("calificacionMedico");
 const preguntaMejoras = document.getElementById("pregunta4");
 
-const imagenModalInsalud = document.getElementById("imagenModalInsalud");
-const imagenModalInsalud_img = document.querySelector(".imagenModalInsalud");
-
 
 // Objeto para almacenar los datos del formulario.
 const dataSend = {
@@ -45,8 +42,6 @@ function initializeFormState() {
     otroMedioTexto.disabled = true;
     otroGustosTexto.disabled = true;
     otroMejoraTexto.disabled = true;
-
-
     pregunta3A.style.display = "none";
     calificacionMedicoSection.style.display = "none";
     preguntaMejoras.style.display = "block";
@@ -227,7 +222,7 @@ numeroDocumentoInput.addEventListener("input", function (e) {
     const newValue = valor.replace(/[^0-9]/g, ""); // Mantiene solo números
     e.target.value = newValue;
     // Lógica para buscar automáticamente cuando el DNI tiene 8 dígitos
-    if (newValue.length === 8) {
+    if (newValue.length >= 8) {
         // Dispara la función de búsqueda simulando un clic en el botón
         buscarBtn.click();
     }
@@ -301,13 +296,18 @@ async function enviarFormulario(e) {
         return;
     }
 
-    // if (dataSend.admisionista === '') {
-    //     dataSend.admisionista = 'Melanny Torrico';
-    //     console.log(dataSend.admisionista);
-    //     return
-    // }
+    //condición para calificar a todos los medicos
+    if (calificacionMedicoSection.style.display !== 'none') {
+        const nombresDeRadioButtons = new Set(); //instanciamos la clase Set modulo de Node
+        document.querySelectorAll('input[name^="nps-rating-medico-"]').forEach(input => {
+            nombresDeRadioButtons.add(input.name); //capturamos el radio del medico y lo recorremos
+        });
 
-    //console.log("Enviando datos:", dataSend);
+        if (dataSend.calificaciones.length < nombresDeRadioButtons.size) {
+            alert('Por favor, califique la atención de todos los médicos antes de enviar.');
+            return;
+        }
+    }
 
     try {
         const respuesta = await fetch('http://localhost:8000/api/v1/encuesta/satisfaccion/jesus/maria/test', {
@@ -393,31 +393,3 @@ function capturarCalificacionMedico(e) {
         dataSend.calificaciones.push({id_trabajador: id_trabajador, calificacion: valor});
     }
 }
-
-function mostrarModal() {
-    imagenModalInsalud.classList.remove('hidden');
-    imagenModalInsalud_img.classList.remove('animate__fadeOut');
-    imagenModalInsalud_img.classList.add('animate__fadeIn');
-}
-
-function mostrarModal() {
-    imagenModalInsalud.classList.remove('hidden');
-    imagenModalInsalud_img.classList.remove('animate__fadeOut');
-    imagenModalInsalud_img.classList.add('animate__fadeIn');
-}
-
-function ocultarModal() {
-    imagenModalInsalud_img.classList.remove('animate__fadeIn');
-    imagenModalInsalud_img.classList.add('animate__fadeOut');
-    setTimeout(() => {
-        imagenModalInsalud.classList.add('hidden');
-        imagenModalInsalud_img.classList.remove('animate__fadeOut');
-        resetearFormulario();
-    }, 1000);
-}
-
-imagenModalInsalud.addEventListener('click', (e) => {
-    if (e.target === imagenModalInsalud) {
-        ocultarModal();
-    }
-});
