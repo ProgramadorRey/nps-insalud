@@ -5,7 +5,8 @@
 /* Reglas generales y de reseteo */
 :root {
     --primary-color: #1597a0;
-    --secondary-color: #6c757d;
+    --secondary-color: #1597a0;
+    /*--terciary-color: #9e6f6c; #9e6f6c*/
     --success-color: #1597a0;
     --danger-color: #dc3545;
     --warning-color: #ffc107;
@@ -213,7 +214,7 @@ header img {
 }
 
 .submit-btn:hover {
-    background-color: #0056b3;
+    background-color: #1c8185;
     transform: translateY(-2px);
 }
 

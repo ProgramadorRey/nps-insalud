@@ -10,15 +10,15 @@
           rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <link href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+
     <title>Encuesta de Satisfacción - InSalud</title>
 </head>
 <body>
-<div class="imagenModalInsalud hidden" id="imagenModalInsalud">
-    <img src="./img/insalud_image.png" alt="insalud_imagem" class="imagenModalInsalud_img animate__animated"/>
-</div>
 
-<header class="header">
-    <img src="http://sistema.insalud.pe/img/insalud-logo.png" alt="Logo de InSalud" class="animate__fadeIn"/>
+
+<header class="header py-8 flex justify-center">
+    <img src="img/insalud_panama.png" alt="Logo de InSalud" class="animate__fadeIn h-auto w-48"/>
 </header>
 <main class="main-content">
     <h1 class="title poppins-medium animate__fadeIn">Encuesta de Satisfacción</h1>
@@ -209,13 +209,7 @@
         <div class="form-group admission-staff">
             <label for="admisionistaSelectInput" class="poppins-medium">Admisionista <span class="text-red-600">*</span></label>
             <select name="admisionista" id="admisionistaSelectInput" class="poppins-medium form-select">
-                <option value="Melanny Torrico" selected>Melanny Torrico</option>
-                <option value="Geraldine Ortiz">Geraldine Ortiz</option>
-                <option value="Thadeo Saldaña">Thadeo Saldaña</option>
-                <option value="Allison Revolledo">Allison Revolledo</option>
-                <option value="Madeleine Jaimes">Madeleine Jaimes</option>
-                <option value="Amanda Evangelista">Amanda Evangelista</option>
-                <option value="Merly Yalan">Merly Yalan</option>
+                <option value="Liseth De La Rosa" selected>Liseth De La Rosa</option>
             </select>
         </div>
 
@@ -226,7 +220,7 @@
 
     </form>
 </main>
-<script src="data.js?v=2.5"></script>
-
+<script src="app.js?v=2.5"></script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
 </body>
 </html>
